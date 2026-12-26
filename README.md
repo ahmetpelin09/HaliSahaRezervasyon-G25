@@ -1,21 +1,27 @@
 # Halı Saha Rezervasyon ve Kiralama Sistemi
 
-**Grup:** G25 — Ahmet Pelin & Ömer Faruk Türk  
-**Ders:** IYZ2209 Nesne Yönelimli Programlama
+Bursa Uludağ Üniversitesi Yönetim Bilişim Sistemleri bölümü **IYZ2209 Nesne Yönelimli Programlama** dersi dönem projesi.
 
-## Proje Amacı
-Halı saha rezervasyonlarını, ekipman kiralama ve müşteri kayıtlarını katmanlı Nesne Yönelimli Programlama (NYP) mimarisiyle yöneten masaüstü uygulamasıdır. Bu sürüm projenin **1. Adım (Başlangıç / Proje İskeleti)** halini içerir.
+**Grup:** G25  
+**Üyeler:** Ahmet Pelin, Ömer Faruk Türk  
+**İş Takip Panosu:** https://github.com/ahmetpelin09/HaliSahaRezervasyon-G25
+
+## Proje Hakkında
+Gençlergücü, Kafkas Spor ve Nova halı saha tesisleri için saha rezervasyonu, saat çakışma kontrolü, ekipman kiralama (top, forma, krampon, kaleci eldiveni) ve müşteri kayıtlarını takip eden C# Windows Forms masaüstü uygulamasıdır.
 
 ## Kullanılan Teknolojiler
-* **Dil & Çatı:** C#, .NET 8.0 (`net8.0` / `net8.0-windows`), Windows Forms
-* **Veritabanı:** MySQL (`MySqlConnector` 2.6.2)
-* **Yapılandırma:** `Microsoft.Extensions.Configuration` & `Microsoft.Extensions.Configuration.Json` (8.0.0)
+* C# ve .NET 8.0 (Windows Forms)
+* MySQL (`MySqlConnector`)
+* Katmanlı Mimari (Entities, DAL, BLL, UI)
 
-## Katmanlı Mimari Özeti
-1. **`HaliSaha.Entities`:** Varlıklar, enumlar, politika/tarife sınıfları, modeller ve repository arayüzleri.
-2. **`HaliSaha.DAL`:** MySQL veri erişim katmanı (`MySqlConnector` ve `HaliSaha.Entities` bağımlı).
-3. **`HaliSaha.BLL`:** İş kuralları ve servis katmanı (yalnızca `HaliSaha.Entities` bağımlı).
-4. **`HaliSaha.UI`:** Windows Forms kullanıcı arayüzü (Composition Root için `Entities`, `BLL` ve `DAL` referansları).
+## Proje Yapısı
+* **HaliSaha.Entities:** Temel model sınıfları, enumlar, tarife/politika sınıfları ve arayüzler.
+* **HaliSaha.DAL:** MySQL veritabanı bağlantısı ve parametreli SQL sorguları.
+* **HaliSaha.BLL:** Rezervasyon çakışma kontrolü, ekipman stok ve yenilenme kuralları.
+* **HaliSaha.UI:** Windows Forms ekranları.
 
-## Yerel Yapılandırma
-Gerçek bağlantı bilgileri güvenlik nedeniyle depoda tutulmaz. Çalıştırmadan önce `HaliSaha.UI/appsettings.example.json` dosyasını `HaliSaha.UI/appsettings.json` olarak kopyalayıp kendi MySQL bilgilerinizi giriniz.
+## Kurulum ve Ayarlar
+Veritabanı şifreleri depoya eklenmemiştir. Projeyi kendi bilgisayarınızda çalıştırmadan önce:
+1. `HaliSaha.UI/appsettings.example.json` dosyasını kopyalayıp aynı yere `appsettings.json` adıyla kaydedin.
+2. Dosyanın içine kendi yerel MySQL sunucu, kullanıcı adı ve şifre bilgilerinizi yazın.
+3. `HaliSahaRezervasyon.sln` dosyasını Visual Studio ile açıp `HaliSaha.UI` projesini başlangıç projesi yaparak çalıştırın.
