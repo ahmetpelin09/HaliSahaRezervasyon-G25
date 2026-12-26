@@ -1,0 +1,11 @@
+# Visual Studio ve derleme klasorleri
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Yerel veritabani ayarlari (parolalar GitHub'a gitmesin)
+appsettings.json
+**/appsettings.json
