@@ -4,7 +4,7 @@ Bursa Uludağ Üniversitesi Yönetim Bilişim Sistemleri bölümü **IYZ2209 Nes
 
 **Grup:** G25  
 **Üyeler:** Ahmet Pelin, Ömer Faruk Türk  
-**İş Takip Panosu:** https://github.com/ahmetpelin09/HaliSahaRezervasyon-G25
+**İş Takip Panosu:** (https://github.com/users/ahmetpelin09/projects/2)
 
 ## Proje Hakkında
 Gençlergücü, Kafkas Spor ve Nova halı saha tesisleri için saha rezervasyonu, saat çakışma kontrolü, ekipman kiralama (top, forma, krampon, kaleci eldiveni) ve müşteri kayıtlarını takip eden C# Windows Forms masaüstü uygulamasıdır.
