@@ -1,11 +1,7 @@
-# Visual Studio ve derleme klasorleri
 bin/
 obj/
 .vs/
+appsettings.json
+HaliSaha.UI/appsettings.json
 *.user
 *.suo
-*.cache
-
-# Yerel veritabani ayarlari (parolalar GitHub'a gitmesin)
-appsettings.json
-**/appsettings.json

@@ -11,5 +11,5 @@ public class RezervasyonIstegi
     public DateTime BaslangicZamani { get; set; }
     public DateTime BitisZamani { get; set; }
     public string? Notlar { get; set; }
-    public Dictionary<int, int> EkipmanAdetleri { get; set; } = new();
+    public List<EkipmanSecimi> EkipmanAdetleri { get; set; } = new();
 }

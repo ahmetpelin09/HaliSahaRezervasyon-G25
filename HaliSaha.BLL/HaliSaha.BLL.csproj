@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\HaliSaha.Entities\HaliSaha.Entities.csproj" />
+    <ProjectReference Include="..\HaliSaha.DAL\HaliSaha.DAL.csproj" />
   </ItemGroup>
 </Project>

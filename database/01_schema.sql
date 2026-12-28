@@ -1,9 +1,3 @@
-CREATE DATABASE IF NOT EXISTS hali_saha_db
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_turkish_ci;
-
-USE hali_saha_db;
-
 CREATE TABLE IF NOT EXISTS tesisler (
     id INT AUTO_INCREMENT PRIMARY KEY,
     ad VARCHAR(120) NOT NULL,

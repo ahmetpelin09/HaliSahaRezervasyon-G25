@@ -40,13 +40,18 @@ public abstract class EkipmanPolitikasi
 
     public static EkipmanPolitikasi Olustur(EkipmanTuruEnum tur, decimal birimKiraUcreti)
     {
-        return tur switch
+        switch (tur)
         {
-            EkipmanTuruEnum.Top => new TopPolitikasi(birimKiraUcreti),
-            EkipmanTuruEnum.Forma => new FormaPolitikasi(birimKiraUcreti),
-            EkipmanTuruEnum.Krampon => new KramponPolitikasi(birimKiraUcreti),
-            EkipmanTuruEnum.KaleciEldiveni => new KaleciEldiveniPolitikasi(birimKiraUcreti),
-            _ => throw new ArgumentOutOfRangeException(nameof(tur), "Tanımsız ekipman türü.")
-        };
+            case EkipmanTuruEnum.Top:
+                return new TopPolitikasi(birimKiraUcreti);
+            case EkipmanTuruEnum.Forma:
+                return new FormaPolitikasi(birimKiraUcreti);
+            case EkipmanTuruEnum.Krampon:
+                return new KramponPolitikasi(birimKiraUcreti);
+            case EkipmanTuruEnum.KaleciEldiveni:
+                return new KaleciEldiveniPolitikasi(birimKiraUcreti);
+            default:
+                throw new ArgumentOutOfRangeException(nameof(tur), "Tanımsız ekipman türü.");
+        }
     }
 }

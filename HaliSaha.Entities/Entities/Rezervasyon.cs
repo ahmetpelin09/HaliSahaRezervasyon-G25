@@ -34,7 +34,7 @@ public class Rezervasyon
         DateTime baslangicZamani,
         DateTime bitisZamani,
         decimal sahaUcreti,
-        IEnumerable<RezervasyonEkipman>? ekipmanlar,
+        List<RezervasyonEkipman>? ekipmanlar,
         string? notlar)
     {
         TemelAlanlariDogrula(sahaId, musteriId, baslangicZamani, bitisZamani, sahaUcreti);
@@ -110,7 +110,7 @@ public class Rezervasyon
         Id = id;
     }
 
-    public void EkipmanlariYukle(IEnumerable<RezervasyonEkipman> ekipmanlar)
+    public void EkipmanlariYukle(List<RezervasyonEkipman> ekipmanlar)
     {
         _ekipmanlar.Clear();
         _ekipmanlar.AddRange(ekipmanlar);
@@ -122,7 +122,7 @@ public class Rezervasyon
         DateTime baslangicZamani,
         DateTime bitisZamani,
         decimal sahaUcreti,
-        IEnumerable<RezervasyonEkipman>? ekipmanlar,
+        List<RezervasyonEkipman>? ekipmanlar,
         string? notlar)
     {
         if (Durum == RezervasyonDurumu.Tamamlandi || Durum == RezervasyonDurumu.IptalEdildi)
@@ -187,19 +187,30 @@ public class Rezervasyon
 
     public static string DurumMetniGetir(RezervasyonDurumu durum)
     {
-        return durum switch
+        switch (durum)
         {
-            RezervasyonDurumu.Bekliyor => "Bekliyor",
-            RezervasyonDurumu.Onaylandi => "Onaylandı",
-            RezervasyonDurumu.Tamamlandi => "Tamamlandı",
-            RezervasyonDurumu.IptalEdildi => "İptal Edildi",
-            _ => durum.ToString()
-        };
+            case RezervasyonDurumu.Bekliyor:
+                return "Bekliyor";
+            case RezervasyonDurumu.Onaylandi:
+                return "Onaylandı";
+            case RezervasyonDurumu.Tamamlandi:
+                return "Tamamlandı";
+            case RezervasyonDurumu.IptalEdildi:
+                return "İptal Edildi";
+            default:
+                return durum.ToString();
+        }
     }
 
     private void TutarlariYenidenHesapla()
     {
-        EkipmanUcreti = _ekipmanlar.Sum(x => x.AraToplam);
+        decimal toplam = 0m;
+        foreach (RezervasyonEkipman item in _ekipmanlar)
+        {
+            toplam += item.AraToplam;
+        }
+
+        EkipmanUcreti = toplam;
         ToplamTutar = SahaUcreti + EkipmanUcreti;
     }
 

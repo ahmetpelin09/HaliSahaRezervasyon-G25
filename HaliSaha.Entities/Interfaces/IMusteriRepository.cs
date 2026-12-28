@@ -9,4 +9,6 @@ public interface IMusteriRepository
     Musteri? TelefonIleGetir(string telefon);
     int Ekle(Musteri musteri);
     void Guncelle(Musteri musteri);
+    bool RezervasyonuVarMi(int musteriId);
+    void Sil(int musteriId);
 }

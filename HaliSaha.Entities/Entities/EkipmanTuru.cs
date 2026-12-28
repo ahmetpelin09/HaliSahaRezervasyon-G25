@@ -14,14 +14,20 @@ public class EkipmanTuru
 
     public EkipmanTuruEnum EnumTuruGetir()
     {
-        return Kod.Trim().ToUpperInvariant() switch
+        string temizKod = Kod.Trim().ToUpperInvariant();
+        switch (temizKod)
         {
-            "TOP" => EkipmanTuruEnum.Top,
-            "FORMA" => EkipmanTuruEnum.Forma,
-            "KRAMPON" => EkipmanTuruEnum.Krampon,
-            "ELDIVEN" => EkipmanTuruEnum.KaleciEldiveni,
-            _ => throw new InvalidOperationException($"Desteklenmeyen ekipman kodu: {Kod}")
-        };
+            case "TOP":
+                return EkipmanTuruEnum.Top;
+            case "FORMA":
+                return EkipmanTuruEnum.Forma;
+            case "KRAMPON":
+                return EkipmanTuruEnum.Krampon;
+            case "ELDIVEN":
+                return EkipmanTuruEnum.KaleciEldiveni;
+            default:
+                throw new InvalidOperationException($"Desteklenmeyen ekipman kodu: {Kod}");
+        }
     }
 
     public EkipmanPolitikasi PolitikaGetir()

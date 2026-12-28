@@ -28,6 +28,6 @@ public class Saha
 
     public override string ToString()
     {
-        return BucukluSaatDestekli ? $"{SahaAdi} (Buçuklu Saat Destekli)" : SahaAdi;
+        return BucukluSaatDestekli ? $"{SahaAdi} (Sadece Buçuklu Saatler)" : SahaAdi;
     }
 }

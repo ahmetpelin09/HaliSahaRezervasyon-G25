@@ -2,31 +2,51 @@ namespace HaliSaha.Entities.Policies;
 
 public sealed class BucukluSaatPolitikasi : SaatPolitikasi
 {
-    public override string PolitikaAdi => "Tam ve Buçuklu Saatler";
+    public override string PolitikaAdi => "Sadece Buçuklu Saatler";
 
     public override bool SaatGecerliMi(TimeSpan baslangic, TimeSpan bitis)
     {
-        return BirSaatlikBlokMu(baslangic, bitis) && (baslangic.Minutes == 0 || baslangic.Minutes == 30);
+        return BirSaatlikBlokMu(baslangic, bitis) && baslangic.Minutes == 30;
     }
 
     public override List<TimeSpan> UygunBaslangicSaatleriniUret(TimeSpan acilis, TimeSpan kapanis)
     {
         List<TimeSpan> saatler = new();
-        TimeSpan etkinKapanis = EtkinKapanisHesapla(acilis, kapanis);
-        TimeSpan saat = acilis;
 
-        if (saat.Minutes != 0 && saat.Minutes != 30)
+        if (kapanis <= acilis)
         {
-            double yarimSaatSayisi = Math.Ceiling(saat.TotalMinutes / 30.0);
-            saat = TimeSpan.FromMinutes(yarimSaatSayisi * 30.0);
+            TimeSpan geceSaati = IlkBucukluSaat(TimeSpan.Zero);
+            while (geceSaati.Add(TimeSpan.FromHours(1)) <= kapanis)
+            {
+                saatler.Add(geceSaati);
+                geceSaati = geceSaati.Add(TimeSpan.FromHours(1));
+            }
+
+            TimeSpan etkinKapanis = EtkinKapanisHesapla(acilis, kapanis);
+            TimeSpan aksamSaati = IlkBucukluSaat(acilis);
+            while (aksamSaati < TimeSpan.FromHours(24) && aksamSaati.Add(TimeSpan.FromHours(1)) <= etkinKapanis)
+            {
+                saatler.Add(aksamSaati);
+                aksamSaati = aksamSaati.Add(TimeSpan.FromHours(1));
+            }
+
+            return saatler;
         }
 
-        while (saat.Add(TimeSpan.FromHours(1)) <= etkinKapanis)
+        TimeSpan saat = IlkBucukluSaat(acilis);
+        while (saat.Add(TimeSpan.FromHours(1)) <= kapanis)
         {
             saatler.Add(saat);
-            saat = saat.Add(TimeSpan.FromMinutes(30));
+            saat = saat.Add(TimeSpan.FromHours(1));
         }
 
         return saatler;
+    }
+
+    private static TimeSpan IlkBucukluSaat(TimeSpan baslangic)
+    {
+        int toplamSaat = (int)Math.Floor(baslangic.TotalHours);
+        TimeSpan aday = TimeSpan.FromHours(toplamSaat).Add(TimeSpan.FromMinutes(30));
+        return aday >= baslangic ? aday : aday.Add(TimeSpan.FromHours(1));
     }
 }
