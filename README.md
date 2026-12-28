@@ -4,7 +4,7 @@
 **Ders:** IYZ2209 Nesne Yönelimli Programlama  
 **Grup:** G25  
 **Ekip Üyeleri:** Ahmet Pelin, Ömer Faruk Türk  
-**GitHub Projects Pano Bağlantısı:** `[BURAYA_GITHUB_PROJECTS_URL_EKLENECEK]`
+
 
 ---
 
